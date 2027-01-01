@@ -8,7 +8,7 @@ export default function AchievementsPage() {
           <h1 className="text-4xl font-bold tracking-tight mb-2">
             Achievements
           </h1>
-          <p className="text-base text-muted-foreground/80 font-medium">
+          <p className="text-base text-muted-foreground font-medium">
             Recognitions, hackathon wins, and technical milestones.
           </p>
         </header>

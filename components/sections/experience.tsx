@@ -53,7 +53,7 @@ export function Experience() {
                   </span>
                 </h3>
               </div>
-              <span className="font-mono text-xs text-muted-foreground/70 shrink-0">
+              <span className="font-mono text-xs text-muted-foreground shrink-0">
                 {exp.period}
               </span>
             </div>

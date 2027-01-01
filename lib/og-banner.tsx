@@ -11,9 +11,9 @@ const truncate = (text: string, max: number) =>
   text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 
 const titleSize = (title: string) => {
-  if (title.length <= 32) return 84;
-  if (title.length <= 56) return 70;
-  return 58;
+  if (title.length <= 32) return 76;
+  if (title.length <= 56) return 60;
+  return 52;
 };
 
 export function renderBanner({
@@ -25,7 +25,8 @@ export function renderBanner({
   description: string;
   label: string;
 }) {
-  const fonts = "node_modules/geist/dist/fonts";
+  const ink = "#1f1b16";
+  const faded = "#4b433a";
   const avatar = `data:image/jpeg;base64,${read("public", "avatar.jpg").toString("base64")}`;
 
   return new ImageResponse(
@@ -38,19 +39,18 @@ export function renderBanner({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          backgroundColor: "#000",
-          backgroundImage:
-            "radial-gradient(circle at 100% 0%, #262626 0%, #000 55%)",
-          color: "#e8e8e8",
-          fontFamily: "Geist",
+          backgroundColor: "#f0eae0",
+          color: ink,
+          fontFamily: "Courier Prime",
         }}
       >
         <div
           style={{
             display: "flex",
-            fontFamily: "Geist Mono",
+            alignSelf: "flex-start",
+            padding: "6px 14px",
             fontSize: 24,
-            color: "#a1a1a1",
+            backgroundColor: "#f2cb85",
             letterSpacing: 2,
           }}
         >
@@ -75,7 +75,7 @@ export function renderBanner({
               marginTop: 28,
               fontSize: 30,
               lineHeight: 1.4,
-              color: "#a1a1a1",
+              color: faded,
             }}
           >
             {truncate(description, 150)}
@@ -88,7 +88,7 @@ export function renderBanner({
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: 32,
-            borderTop: "1px solid #2a2a2a",
+            borderTop: "2px solid #c9bfae",
           }}
         >
           <div style={{ display: "flex", alignItems: "center" }}>
@@ -107,9 +107,8 @@ export function renderBanner({
           <div
             style={{
               display: "flex",
-              fontFamily: "Geist Mono",
               fontSize: 24,
-              color: "#a1a1a1",
+              color: faded,
             }}
           >
             musharraf.codes
@@ -121,21 +120,15 @@ export function renderBanner({
       ...bannerSize,
       fonts: [
         {
-          name: "Geist",
-          data: read(fonts, "geist-sans", "Geist-Regular.ttf"),
+          name: "Courier Prime",
+          data: read("assets", "fonts", "CourierPrime-Regular.ttf"),
           weight: 400,
           style: "normal",
         },
         {
-          name: "Geist",
-          data: read(fonts, "geist-sans", "Geist-Bold.ttf"),
+          name: "Courier Prime",
+          data: read("assets", "fonts", "CourierPrime-Bold.ttf"),
           weight: 700,
-          style: "normal",
-        },
-        {
-          name: "Geist Mono",
-          data: read(fonts, "geist-mono", "GeistMono-Regular.ttf"),
-          weight: 400,
           style: "normal",
         },
       ],

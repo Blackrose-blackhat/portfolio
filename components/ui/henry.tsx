@@ -67,7 +67,7 @@ export interface HenrySketch {
   src?: string
   /** Still image shown before the video is ready, or instead of it when `src` is omitted. */
   poster?: string
-  /** A live drawing shown instead of a video or still. `ready` turns true once it has faded in. */
+  /** A live drawing shown instead of a video or still. `ready` turns true when it should make its entrance. */
   art?: (ready: boolean) => ReactNode
   /** Intrinsic width in px. Default 1280 (the clip is 16:9). */
   width: number
@@ -1600,7 +1600,10 @@ const SketchVideo = ({ sectionRef, started, introDone, onIntroDone }: SketchProp
     if (introPlayed.current) return
     introPlayed.current = true
 
-    animate(opacity, 1, { delay: TIMING.sketch, duration: TIMING.sketchFade, ease: EASE_OUT }).then(() => {
+    // Live art brings itself in, so it is shown at once
+    const duration = sketch?.art ? 0 : TIMING.sketchFade
+
+    animate(opacity, 1, { delay: TIMING.sketch, duration, ease: EASE_OUT }).then(() => {
       setStamped(true)
       onIntroDoneRef.current()
     })

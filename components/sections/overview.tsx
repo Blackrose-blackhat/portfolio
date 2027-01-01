@@ -28,7 +28,6 @@ const nav = [
 ];
 const avatars = [{ src: "/hero/avatar.jpg", alt: "Mushraf Parwej" }];
 const sketch = { art: (ready: boolean) => <KeyboardSketch ready={ready} />, width: 1280, height: 720 };
-const stamp = { src: "/hero/stamp.svg", width: 768, height: 512 };
 
 export function Overview() {
   return (
@@ -39,7 +38,6 @@ export function Overview() {
       nav={nav}
       avatars={avatars}
       sketch={sketch}
-      stamp={stamp}
       headline={
         <>
           I design and build <br />

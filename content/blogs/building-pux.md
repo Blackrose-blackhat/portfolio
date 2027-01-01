@@ -41,6 +41,13 @@ flowchart TD
     M --> N
 ```
 
+## Try it
+
+Break something and watch what Pux does with it.
+
+```pux-demo
+```
+
 ## How it works
 
 The pipeline is straightforward:

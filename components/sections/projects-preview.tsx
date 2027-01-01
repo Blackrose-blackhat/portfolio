@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { PuxDemo } from "@/components/pux-demo";
 import projects from "@/data/projects.json";
 
 export function ProjectsPreview() {
@@ -14,7 +16,15 @@ export function ProjectsPreview() {
               <h3 className="font-mono text-base font-semibold text-foreground">
                 {project.title.toLowerCase()}
               </h3>
-              <div className="flex gap-3 font-mono text-xs text-muted-foreground/60">
+              <div className="flex gap-3 font-mono text-xs text-muted-foreground">
+                {project.post && (
+                  <Link
+                    href={project.post}
+                    className="hover:text-foreground transition-colors"
+                  >
+                    post
+                  </Link>
+                )}
                 {project.github && (
                   <a
                     href={project.github}
@@ -35,12 +45,13 @@ export function ProjectsPreview() {
                 )}
               </div>
             </div>
-            <p className="text-[14px] text-foreground/70 leading-relaxed mb-2">
+            <p className="text-[14px] text-muted-foreground leading-relaxed mb-2">
               {project.description}
             </p>
-            <div className="font-mono text-xs text-muted-foreground/50">
+            <div className="font-mono text-xs text-muted-foreground">
               {project.technologies.join(" · ")}
             </div>
+            {project.slug === "pux" && <PuxDemo />}
           </div>
         ))}
       </div>
