@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Download } from "lucide-react"
 
 const RESUME_PATH = "/resume.pdf"
-const RESUME_NAME = "Musharaf_Parwej_Resume.pdf"
+const RESUME_NAME = "Mushraf_Parwej_Resume.pdf"
 
 export function DownloadResumeButton() {
   const handleDownload = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {

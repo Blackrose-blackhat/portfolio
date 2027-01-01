@@ -1,7 +1,7 @@
 export const experiences = [
   {
-    title: "Software Engineer",
-    company: "Dentistry Automation",
+    title: "Software Developer",
+    company: "Simplify Dentistry",
     period: "Aug 2026 – Present",
     current: true,
     achievements: [
@@ -10,8 +10,8 @@ export const experiences = [
     ],
   },
   {
-    title: "Founding Engineer",
-    company: "DueDraft AI",
+    title: "Founding Software Engineer",
+    company: "DueDraft",
     period: "Mar 2026 – Aug 2026",
     current: false,
     achievements: [

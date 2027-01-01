@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Musharaf Parwej Portfolio',
-    short_name: 'Musharaf',
+    name: 'Mushraf Parwej Portfolio',
+    short_name: 'Mushraf',
     description: 'Full-stack engineer building production-grade tools.',
     start_url: '/',
     display: 'standalone',

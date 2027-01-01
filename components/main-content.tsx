@@ -44,7 +44,7 @@ export function MainContent() {
               linkedin
             </a>
             <a
-              href="mailto:mushrafparwej@gmail.com"
+              href="mailto:musharafz2k3@gmail.com"
               className="hover:text-foreground transition-colors"
             >
               email
@@ -64,7 +64,7 @@ export function MainContent() {
             </a>
           </div>
           <p className="text-muted-foreground/40 text-xs">
-            built by musharaf parwej
+            built by mushraf parwej
           </p>
         </footer>
       </div>

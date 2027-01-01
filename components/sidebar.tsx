@@ -84,7 +84,7 @@ export function Sidebar() {
           <div className="p-6 border-b border-border">
             <div className="flex items-center justify-between">
               <div className="animate-fade-in-up">
-                <h1 className="text-lg font-semibold text-foreground">Musharaf Parwej</h1>
+                <h1 className="text-lg font-semibold text-foreground">Mushraf Parwej</h1>
                 <p className="text-sm text-muted-foreground">Full-Stack Developer</p>
               </div>
               <Button

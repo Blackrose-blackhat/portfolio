@@ -8,7 +8,7 @@ export default function BlogsLayout({ children }: { children: ReactNode }) {
     <>
       <header className="px-5 sm:px-10 lg:px-[clamp(48px,5.9vw,112px)] pt-8 text-sm sm:text-base">
         <div className="flex items-center justify-between gap-6 pb-4 border-b border-border">
-          <Link href="/">Musharaf Parwej</Link>
+          <Link href="/">Mushraf Parwej</Link>
           <nav aria-label="Primary" className="flex gap-5 sm:gap-10">
             <Link href="/" className={linkClass}>
               Me

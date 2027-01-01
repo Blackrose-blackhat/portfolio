@@ -101,7 +101,7 @@ export function renderBanner({
               style={{ borderRadius: 28 }}
             />
             <div style={{ display: "flex", marginLeft: 20, fontSize: 28 }}>
-              Musharaf Parwej
+              Mushraf Parwej
             </div>
           </div>
           <div

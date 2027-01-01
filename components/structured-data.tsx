@@ -2,7 +2,7 @@ export function StructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Musharaf Parwej",
+    name: "Mushraf Parwej",
     url: "https://musharraf.codes",
     jobTitle: "Full-Stack Developer",
     sameAs: [

@@ -2,7 +2,7 @@ import { bannerSize, renderBanner } from "@/lib/og-banner";
 
 export const size = bannerSize;
 export const contentType = "image/png";
-export const alt = "Blogs by Musharaf Parwej";
+export const alt = "Blogs by Mushraf Parwej";
 
 export default function Image() {
   return renderBanner({

@@ -3,7 +3,7 @@ import { bannerSize, renderBanner } from "@/lib/og-banner";
 
 export const size = bannerSize;
 export const contentType = "image/png";
-export const alt = "Blog post by Musharaf Parwej";
+export const alt = "Blog post by Mushraf Parwej";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
