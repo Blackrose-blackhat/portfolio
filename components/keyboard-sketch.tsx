@@ -189,7 +189,7 @@ function Exploded() {
 }
 
 /** The invitation to type, along the front edge. */
-function Notes() {
+function Notes({ compact }: { compact: boolean }) {
   const [a, b] = [project(-0.35, ROWS + 1.15, -0.5), project(6.7, ROWS + 1.15, -0.5)];
   const mid = project(3.2, ROWS + 1.55, -0.5);
   return (
@@ -198,11 +198,11 @@ function Notes() {
       <text
         transform={`matrix(.93 -.366 .366 .93 ${mid.x} ${mid.y})`}
         textAnchor="middle"
-        fontSize={14}
+        fontSize={compact ? 20 : 14}
         fill={INK}
         stroke="none"
       >
-        go on, press a key
+        go on, {compact ? "tap" : "press"} a key
       </text>
     </g>
   );
@@ -211,9 +211,16 @@ function Notes() {
 /**
  * A drafted keyboard. Keys sink under the cursor, and when you press the real ones.
  * Once `ready` it builds itself, then types a word to show that it can.
+ * `compact` crops to the board, for phones.
  * Mounted already `ready` (coming back to laptop size), it skips the build.
  */
-export function KeyboardSketch({ ready }: { ready: boolean }) {
+export function KeyboardSketch({
+  ready,
+  compact = false,
+}: {
+  ready: boolean;
+  compact?: boolean;
+}) {
   const svgRef = useRef<SVGSVGElement>(null);
   const keyRefs = useRef<(SVGGElement | null)[]>([]);
   const heightsRef = useRef(KEYS.map(() => CAP));
@@ -233,13 +240,14 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
 
     const heights = heightsRef.current;
     const held = new Set<string>();
+    const tapped = new Set<string>();
     let hovered: string | undefined;
     let cursor: { u: number; v: number } | null = null;
     let frame = 0;
     let last = 0;
 
     const target = (k: Key) => {
-      if (held.has(k.id) || hovered === k.id) return PRESSED;
+      if (held.has(k.id) || tapped.has(k.id) || hovered === k.id) return PRESSED;
       if (!cursor) return CAP;
       const du = Math.max(k.u - cursor.u, 0, cursor.u - k.u - k.w);
       const dv = Math.max(k.v - cursor.v, 0, cursor.v - k.v - 1);
@@ -292,6 +300,19 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
           : undefined;
       wake();
     };
+    // A tap can be over before a frame is drawn, so it holds its key down for a moment
+    const onTap = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") return;
+      onMove(event);
+      if (!cursor) return;
+      const { u, v } = cursor;
+      const key = KEYS.find(
+        (k) => u >= k.u && u < k.u + k.w && v >= k.v && v < k.v + 1,
+      );
+      if (!key) return;
+      tapped.add(key.id);
+      setTimeout(() => (tapped.delete(key.id), wake()), 160);
+    };
     const greeting = [..."hello"].flatMap((letter, i) => [
       setTimeout(() => (held.add(letter), wake()), 300 + i * 260),
       setTimeout(() => (held.delete(letter), wake()), 440 + i * 260),
@@ -316,6 +337,7 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
 
     const root = document.documentElement;
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onTap, { passive: true });
     window.addEventListener("keydown", onDown);
     window.addEventListener("keyup", onUp);
     window.addEventListener("blur", release);
@@ -323,6 +345,7 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
     return () => {
       greeting.forEach(clearTimeout);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onTap);
       window.removeEventListener("keydown", onDown);
       window.removeEventListener("keyup", onUp);
       window.removeEventListener("blur", release);
@@ -337,7 +360,7 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
   return (
     <svg
       ref={svgRef}
-      viewBox="0 0 1280 720"
+      viewBox={compact ? "680 166 540 442" : "0 0 1280 720"}
       width="100%"
       height="100%"
       fill="none"
@@ -391,11 +414,13 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
           </g>
         ))}
       </g>
-      <g {...enter("cap", BUILD.exploded)}>
-        <Exploded />
-      </g>
+      {!compact && (
+        <g {...enter("cap", BUILD.exploded)}>
+          <Exploded />
+        </g>
+      )}
       <g {...enter("fade", BUILD.notes)}>
-        <Notes />
+        <Notes compact={compact} />
       </g>
     </svg>
   );
