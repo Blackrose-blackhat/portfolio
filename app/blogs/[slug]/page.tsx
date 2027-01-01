@@ -27,7 +27,7 @@ export async function generateMetadata({
       type: "article",
       url: `/blogs/${post.slug}`,
       publishedTime: post.date,
-      authors: ["Musharaf Parwej"],
+      authors: ["Mushraf Parwej"],
     },
     twitter: {
       card: "summary_large_image",

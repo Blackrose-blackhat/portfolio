@@ -26,16 +26,16 @@ const nav = [
   { label: "Work", key: "w", href: "#projects" },
   { label: "Blogs", key: "b", href: "/blogs" },
 ];
-const avatars = [{ src: "/hero/avatar.jpg", alt: "Musharaf Parwej" }];
+const avatars = [{ src: "/hero/avatar.jpg", alt: "Mushraf Parwej" }];
 const sketch = { art: (ready: boolean) => <KeyboardSketch ready={ready} />, width: 1280, height: 720 };
 const stamp = { src: "/hero/stamp.svg", width: 768, height: 512 };
 
 export function Overview() {
   return (
     <Henry
-      greeting="Hi, I’m Musharaf."
+      greeting="Hi, I’m Mushraf."
       label="Who am I"
-      status="Now at Dentistry Automation"
+      status="Now at Simplify Dentistry"
       nav={nav}
       avatars={avatars}
       sketch={sketch}
@@ -48,7 +48,7 @@ export function Overview() {
       }
       description={
         <>
-          I’m Musharaf Parwej, a full-stack engineer across web3, AI and cloud.{" "}
+          I’m Mushraf Parwej, a full-stack engineer across web3, AI and cloud.{" "}
           I’ve worked at{" "}
           <ExperienceBadge item={quranium} /> and{" "}
           <NoWrap>

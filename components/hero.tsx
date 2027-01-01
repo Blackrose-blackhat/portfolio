@@ -31,7 +31,7 @@ export function Hero() {
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-4">
               <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Musharaf Parwej
+                Mushraf Parwej
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-6">Full-Stack Engineer</p>

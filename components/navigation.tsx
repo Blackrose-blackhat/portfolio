@@ -37,7 +37,7 @@ export function Navigation() {
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
             <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Musharaf Parwej
+              Mushraf Parwej
             </span>
           </div>
 

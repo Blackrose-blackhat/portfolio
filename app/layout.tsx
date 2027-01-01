@@ -11,13 +11,13 @@ const courierPrime = Courier_Prime({
 
 export const metadata: Metadata = {
   title: {
-    default: "Musharaf Parwej",
-    template: "%s | Musharaf Parwej",
+    default: "Mushraf Parwej",
+    template: "%s | Mushraf Parwej",
   },
   description:
     "Full-stack engineer building production-grade tools across Web3, AI, and cloud-native ecosystems.",
   keywords: [
-    "Musharaf Parwej",
+    "Mushraf Parwej",
     "Full-stack Developer",
     "Software Engineer",
     "React",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     "AI",
     "Web3",
   ],
-  authors: [{ name: "Musharaf Parwej" }],
-  creator: "Musharaf Parwej",
+  authors: [{ name: "Mushraf Parwej" }],
+  creator: "Mushraf Parwej",
   metadataBase: new URL("https://musharraf.codes"),
   alternates: {
     canonical: "/",
@@ -37,14 +37,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://musharraf.codes",
-    title: "Musharaf Parwej",
+    title: "Mushraf Parwej",
     description:
       "Full-stack engineer building production-grade tools across Web3, AI, and cloud-native ecosystems.",
-    siteName: "Musharaf Parwej Portfolio",
+    siteName: "Mushraf Parwej Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Musharaf Parwej",
+    title: "Mushraf Parwej",
     description:
       "Full-stack engineer building production-grade tools across Web3, AI, and cloud-native ecosystems.",
     creator: "@musharafparwej",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     shortcut: "/avatar.jpg",
     apple: "/avatar.jpg",
   },
-  generator: "Musharaf-parwej",
+  generator: "Mushraf-parwej",
 };
 
 export const viewport: Viewport = {
