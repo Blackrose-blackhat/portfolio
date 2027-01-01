@@ -50,6 +50,13 @@ export function MainContent() {
               email
             </a>
             <a
+              href="/resume.pdf"
+              target="_blank"
+              className="hover:text-foreground transition-colors"
+            >
+              resume
+            </a>
+            <a
               href="/blogs"
               className="hover:text-foreground transition-colors"
             >
