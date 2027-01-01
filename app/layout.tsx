@@ -1,16 +1,12 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Courier_Prime } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const courierPrime = Courier_Prime({
   subsets: ["latin"],
-  variable: "--font-sans",
-});
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  weight: ["400", "700"],
+  variable: "--font-courier-prime",
 });
 
 export const metadata: Metadata = {
@@ -74,11 +70,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <StructuredData />
       </head>
-      <body className={`${inter.variable} ${ibmPlexMono.variable} antialiased`}>
+      <body className={`${courierPrime.variable} antialiased`}>
         {children}
       </body>
     </html>

@@ -1,10 +1,16 @@
 "use client";
 
-import { GitHubCalendar } from "react-github-calendar";
+import dynamic from "next/dynamic";
+
+// Client-only: its markup differs between server and browser, which breaks hydration of the whole page
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((m) => m.GitHubCalendar),
+  { ssr: false },
+);
 
 export function GitHubContributionGraph() {
   const theme = {
-    dark: ["#111111", "#0e4429", "#006d32", "#26a641", "#39d353"],
+    light: ["#e3d9ca", "#f3cf8a", "#ffae21", "#c97f12", "#7a4a0c"],
   };
 
   const selectLastMonths = (data: any[]) => {
@@ -25,7 +31,7 @@ export function GitHubContributionGraph() {
             blockMargin={4}
             fontSize={12}
             theme={theme}
-            colorScheme="dark"
+            colorScheme="light"
             hideColorLegend
             hideTotalCount
             transformData={selectLastMonths}

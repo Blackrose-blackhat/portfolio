@@ -5,20 +5,17 @@ import mermaid from "mermaid";
 
 mermaid.initialize({
   startOnLoad: false,
-  theme: "dark",
+  theme: "base",
   themeVariables: {
-    primaryColor: "#1a1a1a",
-    primaryTextColor: "#e8e8e8",
-    primaryBorderColor: "#333",
-    lineColor: "#555",
-    secondaryColor: "#111",
-    tertiaryColor: "#0a0a0a",
-    background: "#000",
-    mainBkg: "#1a1a1a",
-    nodeBorder: "#333",
-    clusterBkg: "#111",
-    titleColor: "#e8e8e8",
-    edgeLabelBackground: "#000",
+    fontFamily: "inherit",
+    primaryColor: "#faf6ee",
+    primaryTextColor: "#1f1b16",
+    primaryBorderColor: "#4b433a",
+    lineColor: "#4b433a",
+    secondaryColor: "#efdfbf",
+    tertiaryColor: "#e4dccf",
+    background: "#f1ebe1",
+    edgeLabelBackground: "#f1ebe1",
   },
 });
 
