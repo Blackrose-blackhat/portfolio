@@ -11,7 +11,7 @@ export function Achievements() {
 
   return (
     <section id="achievements" className="mb-0">
-      <h2 className="text-xl font-bold border-b border-border/10 pb-2 mb-8">
+      <h2 className="text-xl font-bold border-b border-border pb-2 mb-8">
         Achievements
       </h2>
 
@@ -22,18 +22,18 @@ export function Achievements() {
               <h3 className="text-lg font-bold text-foreground m-0">
                 {award.title}
               </h3>
-              <span className="text-sm font-medium text-muted-foreground/40 tabular-nums">
+              <span className="text-sm font-medium text-muted-foreground tabular-nums">
                 {award.period}
               </span>
             </div>
-            <p className="text-[15px] leading-relaxed text-muted-foreground/80 mb-3">
+            <p className="text-[15px] leading-relaxed text-muted-foreground mb-3">
               {award.description}
             </p>
             {award.link && (
               <a
                 href={award.link}
                 target="_blank"
-                className="text-xs font-medium text-foreground/40 hover:text-primary transition-colors no-underline flex items-center gap-1"
+                className="text-xs font-medium text-muted-foreground hover:text-primary transition-colors no-underline flex items-center gap-1"
               >
                 <span>{award.link.replace("https://", "")}</span>
                 <span className="opacity-0 group-hover:opacity-100 transition-opacity">
@@ -45,7 +45,7 @@ export function Achievements() {
         ))}
       </div>
 
-      <div className="text-[13px] text-muted-foreground/30 italic font-medium">
+      <div className="text-[13px] text-muted-foreground italic font-medium">
         More to line up... once I decide to touch grass again.
       </div>
     </section>

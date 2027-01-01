@@ -76,6 +76,63 @@ a:hover {
   }
 }
 
+/* The hero keyboard building itself: components/keyboard-sketch.tsx */
+.kb-building :is(.kb-base, .kb-switch, .kb-cap, .kb-fade) {
+  animation: kb-fade 0.5s var(--kb-delay) ease-out both;
+}
+.kb-building .kb-base {
+  animation: kb-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.kb-building .kb-switch {
+  --kb-from: -48px;
+  animation: kb-drop 0.38s var(--kb-delay) ease-in both;
+}
+.kb-building .kb-cap {
+  --kb-from: -120px;
+  animation: kb-drop 0.5s var(--kb-delay) ease-in both;
+}
+.kb-building .kb-cable path {
+  stroke-dasharray: 1;
+  animation: kb-draw 0.9s var(--kb-delay) ease-in-out both;
+}
+
+@keyframes kb-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+@keyframes kb-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--kb-from));
+  }
+  35% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(4px);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes kb-draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }

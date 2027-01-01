@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 const INK = "#1f1b16";
@@ -42,6 +42,18 @@ const KEYS: Key[] = LAYOUT.flatMap((row, v) => {
 const DRAW_ORDER = KEYS.map((_, i) => i).sort(
   (a, b) => KEYS[a].v - KEYS[b].v || KEYS[b].u - KEYS[a].u,
 );
+
+// The build, in seconds: base and cable, a wave of switches, a wave of keycaps, then the notes
+const BUILD = { cable: 0.3, switches: 0.6, caps: 1.5, wave: 1, exploded: 2.7, notes: 3.1, done: 3.6 };
+
+/** Plays one of the kb-* animations in globals.css while the board is being built. */
+const enter = (name: string, delay: number) => ({
+  className: `kb-${name}`,
+  style: { "--kb-delay": `${delay.toFixed(2)}s` } as CSSProperties,
+});
+
+/** 0 at the far left corner, 1 at the near right one. */
+const waveAt = ({ u, v, w }: Key) => (u + w / 2 + v * 1.5) / (COLS + ROWS * 1.5);
 
 const SHORTCUTS = new Set(["m", "w", "b"]);
 
@@ -125,6 +137,17 @@ function Box({ shape, width = 1.8 }: { shape: ReturnType<typeof faces>; width?: 
   );
 }
 
+/** The switch a keycap lands on. Only drawn during the build: a pressed cap is lower than this. */
+function Switch({ k }: { k: Key }) {
+  const [u, v] = [k.u + k.w / 2, k.v + 0.5];
+  return (
+    <>
+      <Box shape={faces(u - 0.3, v - 0.3, u + 0.3, v + 0.3, 0, 0.24, 0.05)} width={1.2} />
+      <path d={faces(u - 0.1, v - 0.1, u + 0.1, v + 0.1, 0.24, 0.38).top} fill={CLAY} strokeWidth={1} />
+    </>
+  );
+}
+
 /** W taken apart above the board: keycap, switch, and the line they drop along. */
 function Exploded() {
   const w = KEYS.find((k) => k.id === "w")!;
@@ -187,17 +210,26 @@ function Notes() {
 
 /**
  * A drafted keyboard. Keys sink under the cursor, and when you press the real ones.
- * Once `ready` (it has faded in) it types a word by itself, to show that it can.
+ * Once `ready` it builds itself, then types a word to show that it can.
+ * Mounted already `ready` (coming back to laptop size), it skips the build.
  */
 export function KeyboardSketch({ ready }: { ready: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const keyRefs = useRef<(SVGGElement | null)[]>([]);
   const heightsRef = useRef(KEYS.map(() => CAP));
   const reduce = useReducedMotion();
+  const [built, setBuilt] = useState(ready);
+  const building = ready && !built && !reduce;
+
+  useEffect(() => {
+    if (!building) return;
+    const timer = setTimeout(() => setBuilt(true), BUILD.done * 1000);
+    return () => clearTimeout(timer);
+  }, [building]);
 
   useEffect(() => {
     const svg = svgRef.current;
-    if (!svg || reduce) return;
+    if (!svg || reduce || !built) return;
 
     const heights = heightsRef.current;
     const held = new Set<string>();
@@ -260,12 +292,10 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
           : undefined;
       wake();
     };
-    const greeting = ready
-      ? [..."hello"].flatMap((letter, i) => [
-          setTimeout(() => (held.add(letter), wake()), 300 + i * 260),
-          setTimeout(() => (held.delete(letter), wake()), 440 + i * 260),
-        ])
-      : [];
+    const greeting = [..."hello"].flatMap((letter, i) => [
+      setTimeout(() => (held.add(letter), wake()), 300 + i * 260),
+      setTimeout(() => (held.delete(letter), wake()), 440 + i * 260),
+    ]);
 
     const onDown = (event: KeyboardEvent) => {
       held.add(event.key.toLowerCase());
@@ -299,7 +329,7 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
       root.removeEventListener("pointerleave", release);
       cancelAnimationFrame(frame);
     };
-  }, [reduce, ready]);
+  }, [reduce, built]);
 
   const port = project(9.2, -0.35, -0.2);
   const cable = `M${port.x} ${port.y}C${port.x - 30} ${port.y - 70} ${port.x + 70} ${port.y - 60} ${port.x + 60} ${port.y - 110}S${port.x + 150} ${port.y - 130} 1300 ${port.y - 95}`;
@@ -314,6 +344,8 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
       stroke={INK}
       strokeLinejoin="round"
       strokeLinecap="round"
+      className={building ? "kb-building" : undefined}
+      visibility={ready || reduce ? undefined : "hidden"}
     >
       <defs>
         {[
@@ -333,23 +365,38 @@ export function KeyboardSketch({ ready }: { ready: boolean }) {
         ))}
       </defs>
 
-      <path d={cable} strokeWidth={8} />
-      <path d={cable} stroke={PAPER} strokeWidth={5} />
-      <Box shape={faces(-0.35, -0.35, COLS + 0.35, ROWS + 0.35, -0.5, 0)} width={2.2} />
+      <g {...enter("cable", BUILD.cable)}>
+        <path d={cable} pathLength={1} strokeWidth={8} />
+        <path d={cable} pathLength={1} stroke={PAPER} strokeWidth={5} />
+      </g>
+      <g {...enter("base", 0)}>
+        <Box shape={faces(-0.35, -0.35, COLS + 0.35, ROWS + 0.35, -0.5, 0)} width={2.2} />
+      </g>
       <g strokeWidth={1.4}>
         {DRAW_ORDER.map((i) => (
-          <g
-            key={KEYS[i].id}
-            ref={(node) => {
-              keyRefs.current[i] = node;
-            }}
-          >
-            <Cap k={KEYS[i]} />
+          <g key={KEYS[i].id}>
+            {building && (
+              <g {...enter("switch", BUILD.switches + waveAt(KEYS[i]) * BUILD.wave)}>
+                <Switch k={KEYS[i]} />
+              </g>
+            )}
+            <g
+              ref={(node) => {
+                keyRefs.current[i] = node;
+              }}
+              {...enter("cap", BUILD.caps + waveAt(KEYS[i]) * BUILD.wave)}
+            >
+              <Cap k={KEYS[i]} />
+            </g>
           </g>
         ))}
       </g>
-      <Exploded />
-      <Notes />
+      <g {...enter("cap", BUILD.exploded)}>
+        <Exploded />
+      </g>
+      <g {...enter("fade", BUILD.notes)}>
+        <Notes />
+      </g>
     </svg>
   );
 }

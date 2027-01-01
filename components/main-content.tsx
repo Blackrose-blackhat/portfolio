@@ -20,8 +20,8 @@ export function MainContent() {
           <Skills />
         </div>
 
-        <footer className="mt-32 pt-8 border-t border-border/10 font-mono text-sm">
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground/60 mb-4">
+        <footer className="mt-32 pt-8 border-t border-border font-mono text-sm">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground mb-4">
             <a
               href="https://musharraf.codes"
               target="_blank"
@@ -63,7 +63,7 @@ export function MainContent() {
               blogs
             </a>
           </div>
-          <p className="text-muted-foreground/40 text-xs">
+          <p className="text-muted-foreground text-xs">
             built by mushraf parwej
           </p>
         </footer>

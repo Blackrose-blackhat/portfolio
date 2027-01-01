@@ -6,7 +6,7 @@ export default function WorkPage() {
       <div className="max-w-[720px] mx-auto px-6 py-12 sm:py-24 pb-32">
         <header className="mb-12">
           <h1 className="text-4xl font-bold tracking-tight mb-2">Work</h1>
-          <p className="text-base text-muted-foreground/80 font-medium">
+          <p className="text-base text-muted-foreground font-medium">
             A collection of technical projects, open-source contributions, and
             engineering case studies.
           </p>

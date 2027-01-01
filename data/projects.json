@@ -1,5 +1,20 @@
 [
   {
+    "slug": "mochi",
+    "title": "Mochi",
+    "description": "A 3D desktop pet for macOS that sits on your windows, remembers what you worked on, and does things on your Mac when you ask.",
+    "details": "Built in Swift. A fur-ball posed live by springs in SceneKit, a local SQLite log with full-text search, voice input and output, and a policy layer that decides in code what the pet may touch.",
+    "technologies": ["Swift", "SceneKit", "SQLite", "macOS Accessibility", "Claude Code"],
+    "image": "/blog-assets/building-mochi/perched.png",
+    "imageAlt": "Mochi, a coral fur-ball with glossy eyes, standing on the top edge of a window",
+    "post": "/blogs/building-mochi",
+    "role": "Creator",
+    "timeline": "Nov 2026 – Present",
+    "problem": "Assistants live in a chat window. They don't know what you were doing an hour ago, and letting one click and type on your machine means trusting a prompt to keep it in line.",
+    "solution": "Mochi keeps a private log of your work on your own Mac and answers from it. Every action passes through rules written in code: looking is free, typing and sending wait for a yes, and passwords, payments and terminals are off limits.",
+    "impact": "Ask what you were doing before lunch and get an answer in about three seconds, from a pet that uses under 1% of a processor core while you work."
+  },
+  {
     "slug": "pux",
     "title": "Pux",
     "description": "CLI tool that watches your CI, extracts failure context, and auto-injects it into your AI coding agent.",
@@ -11,7 +26,8 @@
     "timeline": "2025",
     "problem": "Developers waste 25+ minutes per CI failure opening GitHub, scrolling logs, and copy-pasting errors into AI assistants.",
     "solution": "Built a CLI that polls GitHub Actions, pulls failure logs, extracts the relevant error window, and writes structured context directly into AI agent config files.",
-    "impact": "Zero-tab, zero-copy-paste CI debugging workflow. Works with Claude Code, Cursor, Copilot, Codex, Gemini, Windsurf, and Cline."
+    "impact": "Zero-tab, zero-copy-paste CI debugging workflow. Works with Claude Code, Cursor, Copilot, Codex, Gemini, Windsurf, and Cline.",
+    "post": "/blogs/building-pux"
   },
   {
     "slug": "portwatch",

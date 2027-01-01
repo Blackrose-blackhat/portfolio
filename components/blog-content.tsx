@@ -8,8 +8,13 @@ const DeadlineDemo = dynamic(() =>
   import("@/components/deadline-demo").then((m) => m.DeadlineDemo),
 );
 
-// A post places the demo with an empty ```deadline-demo block
-const DEMO = /<pre><code class="language-deadline-demo">\s*<\/code><\/pre>/;
+const PuxDemo = dynamic(() =>
+  import("@/components/pux-demo").then((m) => m.PuxDemo),
+);
+
+// A post places a demo with an empty ```deadline-demo or ```pux-demo block
+const DEMO =
+  /<pre><code class="language-(deadline|pux)-demo">\s*<\/code><\/pre>/;
 
 export function BlogContent({ html }: { html: string }) {
   const parts = html.split(
@@ -28,10 +33,15 @@ export function BlogContent({ html }: { html: string }) {
             .replace(/&#39;/g, "'");
           return <Mermaid key={i} chart={decoded} />;
         }
-        return part.split(DEMO).map((html, j) => (
+        return part.split(DEMO).map((chunk, j) => (
           <Fragment key={`${i}-${j}`}>
-            {j > 0 && <DeadlineDemo />}
-            <div dangerouslySetInnerHTML={{ __html: html }} />
+            {j % 2 === 0 ? (
+              <div dangerouslySetInnerHTML={{ __html: chunk }} />
+            ) : chunk === "pux" ? (
+              <PuxDemo />
+            ) : (
+              <DeadlineDemo />
+            )}
           </Fragment>
         ));
       })}

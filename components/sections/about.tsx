@@ -12,15 +12,15 @@ export function About() {
 
         <div className="font-mono text-sm text-muted-foreground mt-6">
           <p className="mb-1">
-            <span className="text-foreground/70">degree:</span> B.Tech in
+            <span className="text-muted-foreground">degree:</span> B.Tech in
             Computer Science
           </p>
           <p className="mb-1">
-            <span className="text-foreground/70">university:</span> C.V Raman
+            <span className="text-muted-foreground">university:</span> C.V Raman
             Global University
           </p>
           <p className="mb-0">
-            <span className="text-foreground/70">period:</span> 2021 – 2025
+            <span className="text-muted-foreground">period:</span> 2021 – 2025
           </p>
         </div>
       </div>
