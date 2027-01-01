@@ -1,48 +1,67 @@
+import {
+  ExperienceBadge,
+  Henry,
+  MarkerHighlight,
+  NoWrap,
+} from "@/components/ui/henry";
+import { KeyboardSketch } from "@/components/keyboard-sketch";
+import { experiences } from "@/components/sections/experience";
+
+const [dentistry, dueDraft, quranium] = experiences.map(
+  ({ company, title, period }, i) => ({
+    label: company,
+    role: title,
+    period,
+    ...[
+      { chip: "bg-nb-tag-studio", dot: "bg-nb-dot-studio" },
+      { chip: "bg-nb-tag-startup", dot: "bg-nb-dot-startup" },
+      { chip: "bg-nb-tag-freelance", dot: "bg-nb-dot-freelance" },
+    ][i],
+  }),
+);
+
+// Module-level so the hero's memoised config keeps a stable identity
+const nav = [
+  { label: "Me", key: "m", href: "#me", current: true },
+  { label: "Work", key: "w", href: "#projects" },
+  { label: "Blogs", key: "b", href: "/blogs" },
+];
+const avatars = [{ src: "/hero/avatar.jpg", alt: "Musharaf Parwej" }];
+const sketch = { art: (ready: boolean) => <KeyboardSketch ready={ready} />, width: 1280, height: 720 };
+const stamp = { src: "/hero/stamp.svg", width: 768, height: 512 };
+
 export function Overview() {
   return (
-    <section id="overview" className="pt-16 sm:pt-24">
-      <img
-        src="/avatar.jpg"
-        alt="Musharaf Parwej"
-        className="h-24 w-24 sm:h-28 sm:w-28 rounded-full object-cover border-2 border-border/20 mb-8"
-      />
-      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-2">
-        Musharaf Parwej
-      </h1>
-      <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 max-w-[520px]">
-        full-stack engineer building production-grade tools across web3, AI, and
-        cloud-native ecosystems.
-      </p>
-
-      <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm">
-        <a
-          href="https://musharraf.codes"
-          target="_blank"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-        >
-          website
-        </a>
-        <a
-          href="https://github.com/Blackrose-blackhat"
-          target="_blank"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-        >
-          github
-        </a>
-        <a
-          href="https://linkedin.com/in/musharafparwej"
-          target="_blank"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-        >
-          linkedin
-        </a>
-        <a
-          href="mailto:mushrafparwej@gmail.com"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-        >
-          email
-        </a>
-      </div>
-    </section>
+    <Henry
+      greeting="Hi, I’m Musharaf."
+      label="Who am I"
+      status="Now at Dentistry Automation"
+      nav={nav}
+      avatars={avatars}
+      sketch={sketch}
+      stamp={stamp}
+      headline={
+        <>
+          I design and build <br />
+          production <MarkerHighlight>tools</MarkerHighlight>
+        </>
+      }
+      description={
+        <>
+          I’m Musharaf Parwej, a full-stack engineer across web3, AI and cloud.{" "}
+          I’ve worked at{" "}
+          <ExperienceBadge item={quranium} /> and{" "}
+          <NoWrap>
+            <ExperienceBadge item={dueDraft} />,
+          </NoWrap>{" "}
+          and currently build at{" "}
+          <NoWrap>
+            <ExperienceBadge item={dentistry} />.
+          </NoWrap>
+        </>
+      }
+      primaryAction={{ label: "View My Work", href: "#projects" }}
+      secondaryAction={{ label: "More About Me", href: "#about" }}
+    />
   );
 }

@@ -60,17 +60,17 @@ export default async function BlogPostPage({
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
             {post.title}
           </h1>
-          <span className="font-mono text-sm text-muted-foreground/60">
+          <span className="font-mono text-sm text-muted-foreground">
             {post.date}
           </span>
         </header>
 
         <BlogContent html={post.content} />
 
-        <div className="mt-16 pt-8 border-t border-border/10">
+        <div className="mt-16 pt-8 border-t border-border">
           <Link
             href="/blogs"
-            className="text-sm font-mono text-muted-foreground/60 hover:text-foreground transition-colors"
+            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors"
           >
             ← all posts
           </Link>

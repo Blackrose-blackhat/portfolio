@@ -44,7 +44,7 @@ export default function BlogsPage() {
                 <h2 className="text-base font-semibold text-foreground group-hover:text-foreground/70 transition-colors">
                   {post.title}
                 </h2>
-                <span className="font-mono text-xs text-muted-foreground/50 shrink-0">
+                <span className="font-mono text-xs text-muted-foreground shrink-0">
                   {post.date}
                 </span>
               </div>
@@ -55,10 +55,10 @@ export default function BlogsPage() {
           ))}
         </div>
 
-        <div className="mt-16 pt-8 border-t border-border/10">
+        <div className="mt-16 pt-8 border-t border-border">
           <Link
             href="/"
-            className="text-sm font-mono text-muted-foreground/60 hover:text-foreground transition-colors"
+            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors"
           >
             ← home
           </Link>

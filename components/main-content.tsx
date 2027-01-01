@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Overview } from "@/components/sections/overview";
 import { About } from "@/components/sections/about";
 import { Experience } from "@/components/sections/experience";
@@ -11,17 +10,9 @@ import { ProjectsPreview } from "@/components/sections/projects-preview";
 export function MainContent() {
   return (
     <main className="bg-background min-h-screen selection:bg-muted-foreground/30">
-      <div className="max-w-[720px] mx-auto px-6 pb-32">
-        <nav className="flex justify-end pt-6 font-mono text-sm">
-          <Link
-            href="/blogs"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
-            blogs →
-          </Link>
-        </nav>
+      <Overview />
+      <div className="max-w-[720px] mx-auto px-6 pt-24 pb-32">
         <div className="space-y-24">
-          <Overview />
           <About />
           <Experience />
           <ProjectsPreview />

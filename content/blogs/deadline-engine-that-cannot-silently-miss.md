@@ -183,6 +183,13 @@ where send_at < now() - interval '30 minutes'
 
 If that number is ever above zero, someone gets paged.
 
+### Try to make it miss
+
+Here is the whole engine with one alert in it. Kill any part, at any moment. The alert either arrives or a human hears about it.
+
+```deadline-demo
+```
+
 ## Trade-offs
 
 - **Late over lost.** Sweeping gives up minute-level precision for self-healing.

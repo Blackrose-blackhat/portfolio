@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Full-stack engineer building production-grade tools.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#000000',
-    theme_color: '#000000',
+    background_color: '#f1ebe1',
+    theme_color: '#f1ebe1',
     icons: [
       {
         src: '/avatar.jpg',
