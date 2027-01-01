@@ -27,7 +27,12 @@ const nav = [
   { label: "Blogs", key: "b", href: "/blogs" },
 ];
 const avatars = [{ src: "/hero/avatar.jpg", alt: "Mushraf Parwej" }];
-const sketch = { art: (ready: boolean) => <KeyboardSketch ready={ready} />, width: 1280, height: 720 };
+const sketch = {
+  art: (ready: boolean) => <KeyboardSketch ready={ready} />,
+  compactArt: (ready: boolean) => <KeyboardSketch ready={ready} compact />,
+  width: 1280,
+  height: 720,
+};
 
 export function Overview() {
   return (

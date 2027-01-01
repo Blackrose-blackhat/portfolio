@@ -69,6 +69,8 @@ export interface HenrySketch {
   poster?: string
   /** A live drawing shown instead of a video or still. `ready` turns true when it should make its entrance. */
   art?: (ready: boolean) => ReactNode
+  /** A smaller live drawing shown under the content where there is no room beside it. */
+  compactArt?: (ready: boolean) => ReactNode
   /** Intrinsic width in px. Default 1280 (the clip is 16:9). */
   width: number
   /** Intrinsic height in px. Default 720. */
@@ -900,6 +902,21 @@ const HENRY_CSS = `
   max-width: none;
 }
 
+/* Bleeds off the right edge, so the cable does too */
+.nb-compact-sketch {
+  width: min(100% - var(--nb-gutter), 36rem);
+  margin: 0 0 32px auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The server renders it everywhere: it can't know the screen */
+@media ${SKETCH_QUERY} {
+  .nb-compact-sketch {
+    display: none;
+  }
+}
+
 .nb-stamp {
   --nb-stamp-w: calc(var(--nb-clip-w) * var(--nb-stamp-size) / 100);
   --nb-stamp-cx: min(
@@ -1464,6 +1481,29 @@ const HeroContent = ({ greetingNode, label, headline, description, status, prima
   )
 }
 
+/** Waits for the text to arrive and for the drawing to be scrolled to. */
+const CompactSketch = ({ art, started }: { art: (ready: boolean) => ReactNode; started: boolean }) => {
+  const { cfg, reduce } = useHenry()
+  const delay = reduce ? 0 : cfg.timing.sketch
+
+  const ref = useRef< HTMLDivElement >(null)
+  const seen = useInView(ref, { once: true, amount: 0.35 })
+  const [textIn, setTextIn] = useState(false)
+
+  useEffect(() => {
+    if (!started) return
+    const timer = setTimeout(() => setTextIn(true), delay * 1000)
+
+    return () => clearTimeout(timer)
+  }, [started, delay])
+
+  return (
+    <div ref={ref} aria-hidden className='nb-compact-sketch'>
+      {art(textIn && seen)}
+    </div>
+  )
+}
+
 const PixelCursor = ({ areaRef }: { areaRef: RefObject< HTMLElement | null > }) => {
   const { cfg } = useHenry()
   const CURSOR = cfg.cursor
@@ -1878,6 +1918,8 @@ export function Henry({
                     secondaryAction={secondaryAction}
                   />
                 </LayoutGroup>
+
+                {!showSketch && sketch?.compactArt && <CompactSketch art={sketch.compactArt} started={docked} />}
 
                 {finePointer && <PixelCursor areaRef={sectionRef} />}
               </section>
